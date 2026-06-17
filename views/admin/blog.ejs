@@ -1,0 +1,118 @@
+<%- include('header.ejs')%>
+<div class="sidebar-user">
+        <strong>Aditya Unmegh</strong>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span class="sidebar-footer-text">System running smoothly</span>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <nav class="navbar admin-navbar navbar-expand bg-white">
+        <div class="container-fluid px-3 px-lg-4">
+          <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+        
+
+          <div class="navbar-actions ms-auto">
+            
+            <div class="dropdown">
+             
+              <div class="dropdown-menu dropdown-menu-end notification-menu">
+                <div class="dropdown-header fw-bold text-body">Notifications</div>
+                <a class="dropdown-item" href="users.ejs">
+                  <span class="notification-title">New user registered</span>
+                  <span class="notification-time">4 minutes ago</span>
+                </a>
+                <a class="dropdown-item" href="charts.ejs">
+                  <span class="notification-title">Revenue target reached</span>
+                  <span class="notification-time">32 minutes ago</span>
+                </a>
+                <a class="dropdown-item" href="settings.ejs">
+                  <span class="notification-title">Security review completed</span>
+                  <span class="notification-time">1 hour ago</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="dropdown">
+              <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                 <span class="profile-name d-none d-sm-inline">Aditya Unmegh</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                <li><a class="dropdown-item" href="settings.html">Account settings</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="admin/logout.ejs">Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-file-earmark" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1">Starter</p>
+                <h1 class="h3 mb-1">Blog</h1>
+              </div>
+            </div>
+            
+          </div>
+
+          <section class="panel">
+            <form action="/admin/blog_save" method="post" enctype="multipart/form-data">
+               <label >Photo</label>
+                <input type="file" class="form-control" name="bphoto">
+                 <label >Date</label>
+                <input type="date" class="form-control" name="bdate">
+                <label >Title</label>
+                <input type="text" class="form-control" name="btitle">
+                <label >Description</label>
+                <textarea class="form-control" name="bdesc"></textarea><br>
+                <button class="btn btn-primary">Save</button>
+            </form>
+            <br>
+            <br>
+            <br>
+            <table class="table table-border">
+                <tr>
+                <th>Sr.No</th>
+                <th>Image</th>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Status</th>
+                </tr>
+               <% for(var i=0;i<data.length;i++) { %>
+                    <tr>
+                      <td><%= i+1; %></td>
+                      <td>
+                        <img src="/images/<%= data[i].bphoto%>" alt="" height="100px" width="100px">
+                      </td>
+                      <td><%= new Date(data[i].bdate).toLocaleDateString('en-GB').replace(/\//g,'-') %></td>
+                      <td><%= data[i].btitle%></td>
+                      <td><%= data[i].bdesc%></td>
+
+                      <td>
+                        <a href="/admin/blog_delete/<%=data[i].bid;%>/<%= data[i].bphoto%>"><button class="btn">Delete</button></a>
+                        <a href="/admin/blog_edit/<%=data[i].bid;%>"><button class="btn">Edit</button></a>
+                      </td>
+                    </tr>
+                <% } %>
+            </table> 
+          </section>
+        </div>
+      </main>
+
+      
+<%- include('footer.ejs')%>
