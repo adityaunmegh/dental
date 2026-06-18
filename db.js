@@ -1,10 +1,10 @@
 var mysql=require('mysql2');
 
 var connection=mysql.createConnection({
-    host:'localhost',
-    user:'root',
-    password:'root',
-    database:'dental'
+    host:'bjg0jdao9fyvo906pzh3-mysql.services.clever-cloud.com',
+    user:'uhymh3s17pccqezf',
+    password:'uhymh3s17pccqezf',
+    database:'bjg0jdao9fyvo906pzh3'
 }); 
 
 function exe(sql, values) {
